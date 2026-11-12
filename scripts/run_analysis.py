@@ -120,7 +120,9 @@ def main():
     UNIQUE_LAYERS = save_dict["unique_layers"]
     alpha_star = {}
     for ul_idx, layer in enumerate(UNIQUE_LAYERS):
-        alpha_star[ul_idx] = torch.tensor(save_dict["alpha_per_layer"][str(layer)])
+        alpha_star[ul_idx] = torch.tensor(
+            save_dict["alpha_per_layer"][str(layer)], dtype=torch.float32, device=DEVICE
+        )
 
     # Rebuild INDICES
     if save_dict.get("indices_per_layer"):
@@ -144,11 +146,26 @@ def main():
     n_layers_model = model.config.num_hidden_layers
     yes_id, no_id = get_token_ids(tokenizer)
 
-    # Load SAE decoders — keyed by ul_idx to match SelectiveSteeringContext
+    # Find the actual device each hook target lives on (multi-GPU aware)
+    def _get_hook_target_device(layer_j):
+        nxt = layer_j + 1
+        target = (model.model.layers[nxt] if nxt < n_layers_model
+                  else model.model.norm)
+        try:
+            return next(target.parameters()).device
+        except StopIteration:
+            return DEVICE
+
+    # Load SAE decoders and place alpha+V on each layer's ACTUAL device
+    # so the hooks don't need cross-GPU transfers at runtime
     V_CAND = {}
     for ul_idx, layer in enumerate(UNIQUE_LAYERS):
+        target_dev = _get_hook_target_device(layer)
         V_CAND[ul_idx] = load_pretrained_sae_decoder(
-            model_id, width, layer, language=args.language, indices=INDICES.get(layer))
+            model_id, width, layer, language=args.language,
+            indices=INDICES.get(layer)).to(target_dev)
+        alpha_star[ul_idx] = alpha_star[ul_idx].to(target_dev)
+        print(f"  Layer {layer:>2} → hook on {target_dev}")
 
     # Rebuild layer_emotion_map from saved data
     saved_lem = save_dict.get("layer_emotion_map", {})

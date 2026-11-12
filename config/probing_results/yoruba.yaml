@@ -1,0 +1,61 @@
+# ═══════════════════════════════════════════════════════════════
+# Probing Results — Yoruba
+# ═══════════════════════════════════════════════════════════════
+
+default_layers:
+  google/gemma-2-2b: 15
+  google/gemma-2-9b: 38
+  google/gemma-2-9b-it: 31
+  meta-llama/llama-3.1-8b: 24
+
+layer_emotion_maps:
+  google/gemma-2-2b:
+    0:  [fear]
+    1:  [joy]
+    5:  [disgust]
+    6:  [anger, surprise]
+    10: [neutral]
+    16: [sadness]
+
+  google/gemma-2-9b:
+    0:  [fear]
+    1:  [anger]
+    3:  [disgust]
+    10: [joy]
+    13: [sadness]  
+    38: [neutral]
+    41: [surprise]
+
+  google/gemma-2-9b-it:
+    9:  [disgust, sadness]
+    20: [anger, joy]
+    31: [surprise, neutral]
+
+  meta-llama/llama-3.1-8b:
+    0:  [disgust, fear]
+    11: [surprise]
+    14: [anger]
+    20: [neutral]
+    27: [joy]
+    29: [sadness]
+
+layer_l0_overrides:
+  google/gemma-2-2b:
+    "65k":
+      0: 73
+      1: 121 
+      5: 105
+      6: 107
+      10: 128
+      15: 127
+      16: 128
+      
+  google/gemma-2-9b:
+    "131k":
+      0: 41
+      1: 56
+      3: 103
+      10: 84      # ← default_layer — was missing before!
+      13: 99
+      38: 101
+      41: 84

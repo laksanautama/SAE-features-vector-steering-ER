@@ -1,0 +1,59 @@
+# ═══════════════════════════════════════════════════════════════
+# Probing Results — isiZulu
+# ═══════════════════════════════════════════════════════════════
+
+default_layers:
+  google/gemma-2-2b: 16
+  google/gemma-2-9b: 30
+  google/gemma-2-9b-it: 20
+  meta-llama/llama-3.1-8b: 13
+
+layer_emotion_maps:
+  google/gemma-2-2b:
+    0:  [disgust]
+    1:  [sadness]
+    2:  [fear]
+    6:  [neutral]
+    8: [surprise]
+    24: [anger]
+    25: [joy]
+
+  google/gemma-2-9b:
+    0:  [disgust]
+    5:  [surprise]
+    16: [anger, sadness]
+    17: [joy]
+    19: [fear]  
+    28: [neutral]
+
+  google/gemma-2-9b-it:
+    9:  [anger, joy]
+    20: [neutral, disgust, surprise]
+    31: [sadness, fear]
+
+  meta-llama/llama-3.1-8b:
+    0: [disgust, fear]
+    3: [anger]
+    12: [joy]
+    29: [sadness]
+    30: [surprise, neutral]
+
+layer_l0_overrides:
+  google/gemma-2-2b:
+    "65k":
+      0: 73
+      1: 121
+      2: 77
+      6: 107
+      8: 111
+      24: 124
+      25: 93
+
+  google/gemma-2-9b:
+    "131k":
+      0: 41
+      5: 94
+      16: 121
+      17: 117
+      19: 110
+      28: 98

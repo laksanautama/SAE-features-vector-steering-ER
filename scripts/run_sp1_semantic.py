@@ -117,7 +117,7 @@ def run_sp1_for_config(model_id, width, language, data_config, exp_config, mode)
         records = cand_df.to_dict(orient="records")
         with open(layer_dir / "f_cand.json", "w") as f:
             json.dump(records, f, indent=2, default=str)
-        full_df.to_csv(layer_dir / "all_scores.csv", index=False)
+        #full_df.to_csv(layer_dir / "all_scores.csv", index=False)
 
         layer_cfg = {
             "layer": layer, "n_candidates": len(records),

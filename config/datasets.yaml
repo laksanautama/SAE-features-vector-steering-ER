@@ -39,9 +39,9 @@ languages:
       - sadness
       - surprise
       - neutral
-  afrikaans:
+  swahili:
     hf_dataset_id: brighter-dataset/BRIGHTER-emotion-categories
-    hf_subset: afr
+    hf_subset: swa
     text_column: text
     emotion_classes:
       - anger
@@ -63,7 +63,7 @@ languages:
       - sadness
       - surprise
       - neutral
-  isiZulu:
+  isizulu:
     hf_dataset_id: brighter-dataset/BRIGHTER-emotion-categories
     hf_subset: zul
     text_column: text

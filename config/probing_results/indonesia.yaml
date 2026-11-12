@@ -7,36 +7,38 @@
 default_layers:
   google/gemma-2-2b: 7
   google/gemma-2-9b: 16
-  google/gemma-2-9b-it: 20
-  meta-llama/llama-3.1-8b: 20
+  google/gemma-2-9b-it: 31
+  meta-llama/llama-3.1-8b: 14
 
 layer_emotion_maps:
   google/gemma-2-2b:
     1:  [disgust]
     6:  [sadness]
-    7:  [anger, neutral]
+    7:  [neutral]
     8:  [surprise]
     11: [joy]
+    12: [anger]
     19: [fear]
 
   google/gemma-2-9b:
     3:  [anger]
     8:  [surprise]
     11: [joy]
+    12: [neutral]
     13: [fear]
     14: [sadness]
-    18: [neutral]
     35: [disgust]
 
   google/gemma-2-9b-it:
     9:  [anger, surprise, neutral]
-    20: [fear, joy, sadness]
-    31: [disgust]
+    20: [disgust, joy, sadness]
+    31: [fear]
 
   meta-llama/llama-3.1-8b:
-    0:  [neutral]
-    4:  [fear]
-    10: [anger, disgust]
+    4: [fear]
+    10: [anger]
+    13: [neutral]
+    14: [disgust]
     15: [surprise]
     24: [joy]
     26: [sadness]
@@ -51,15 +53,16 @@ layer_l0_overrides:
       7: 107
       8: 111
       11: 70
+      12: 72
       19: 115
   google/gemma-2-9b:
     "131k":
       3: 103
       8: 129
       11: 88
+      12: 96 
       13: 99
       14: 105
-      18: 113
       35: 94
   google/gemma-2-9b-it:
     "16k":
