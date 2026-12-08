@@ -1,0 +1,59 @@
+# ═══════════════════════════════════════════════════════════════
+# Probing Results — Swahili
+# ═══════════════════════════════════════════════════════════════
+
+default_layers:
+  google/gemma-2-2b: 18
+  google/gemma-2-9b: 40
+  google/gemma-2-9b-it: 31
+  meta-llama/llama-3.1-8b: 16
+
+layer_emotion_maps:
+  google/gemma-2-2b:
+    0:  [anger]
+    1:  [fear]
+    9:  [surprise]
+    12: [disgust]
+    14: [joy, neutral]
+    16: [sadness]
+
+  google/gemma-2-9b:
+    0:  [fear]
+    4:  [joy]
+    5:  [disgust, sadness]
+    16: [surprise]
+    24: [anger]  
+    36: [neutral]
+
+  google/gemma-2-9b-it:
+    9:  [anger, fear, neutral]
+    20: [sadness, disgust, surprise]
+    31: [joy]
+
+  meta-llama/llama-3.1-8b:
+    0:  [fear, joy, neutral]
+    3:  [surprise]
+    5:  [disgust]
+    14: [anger]
+    19: [sadness]
+
+layer_l0_overrides:
+  google/gemma-2-2b:
+    "65k":
+      0: 73 
+      1: 121 
+      9: 118
+      12: 72
+      14: 73
+      16: 128
+      18: 116
+      
+  google/gemma-2-9b:
+    "131k":
+      0: 41
+      4: 101
+      5: 94
+      16: 121      # ← default_layer — was missing before!
+      24: 97
+      36: 93
+      40: 94

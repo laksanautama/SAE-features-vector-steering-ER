@@ -49,7 +49,7 @@ def load_emotion_dataset(data_config: dict, max_train: int = None,
         for e in emo_cols:
             if e not in df.columns:
                 df[e] = 0
-            df[e] = df[e].astype(int)
+            df[e] = df[e].fillna(0).astype(int)
         if "neutral" in emo_cols:
             df["neutral"] = (df[non_neutral].sum(axis=1) == 0).astype(int)
         df["target"] = df.apply(
@@ -102,7 +102,7 @@ def load_binary_pairs(data_config: dict, max_samples: int = None,
     for e in emo_cols:
         if e not in df.columns:
             df[e] = 0
-        df[e] = df[e].astype(int)
+        df[e] = df[e].fillna(0).astype(int)
     if "neutral" in emo_cols:
         df["neutral"] = (df[non_neutral].sum(axis=1) == 0).astype(int)
 
